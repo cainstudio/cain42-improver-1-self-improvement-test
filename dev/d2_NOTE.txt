@@ -1,0 +1,1 @@
+Round d2 stopped after lineage 4301, 17 Dec 00:53 UTC: 5,000 episodes per upgrade did not help, because the original improver scores its start on 8 episodes only and gets stuck when that score is lucky. Round d3: 1,500 episodes, 8 generations, 4 streams.
