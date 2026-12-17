@@ -42,6 +42,8 @@ S3 and S5 sit on the edge. The planned test draws random sign flips, and on the 
 
 The last two rows suggest that eight short rounds, each checked before it is kept, beat one long run. F8 had the same eight checked rounds and did as well as A8, so this points to the **checked rounds**, not to self-improvement. We had not planned a test of that explanation, and it has a rival. The original scores its starting point once, on 8 episodes. One lucky first score can block a whole long run, while eight rounds measure the start eight times. **Short rounds may only be repairing that flaw.**
 
+**A correction to ADDENDUM.md.** It said the original had slightly more compute in those last two rows. That holds for practice only. The check after each round costs 400 episodes and was not counted, as the plan declared. With checks included, making A8 took 15,200 episodes and LONG took 13,900, so A8 had about 9% more. Part of the gap may come from that. The planned tests are unchanged; in S6 the extra compute was on the evolved side, and it still did not win.
+
 ## Cost
 Every single upgrade took about 13 CPU seconds; LONG took about 95. The evolved improver's upgrades were kept in 48 of 96 cases, the original's in 40, F8's in 74 and the hand-written improver's in 78. [All arms](results/COST.txt).
 
