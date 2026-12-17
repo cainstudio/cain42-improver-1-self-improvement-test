@@ -1,0 +1,3 @@
+24 lineages. No verdicts.
+A8 - LONG, improving solvers, practised kinds: +3.19 [+1.53, +4.85] | higher in 19 of 24
+A8 - LONG, improving solvers, sealed kinds: +2.17 [+0.75, +3.55] | higher in 18 of 24
