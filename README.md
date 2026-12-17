@@ -30,7 +30,7 @@ Scored twice, by separately written programs on different worlds. A test is supp
 
 Names: I0 is the original. A8 improved itself eight times. F8 had the original make the same eight rounds of edits. CAP0, CAP8, CAPF and CAPH are the improvers made by I0, A8, F8 and the hand-written one, from the same start with the same compute. LONG is the original with nine times the compute of one upgrade.
 
-S3 and S5 sit on the edge: the independent session's own program gives p = 0.0528 for both, ours gives 0.0488 on the same scores, because each draws random sign flips. Our scoring does not support either, so the verdict is the same.
+S3 and S5 sit on the edge. The planned test draws random sign flips, and on the independent scores it gave p = 0.0488 for both. Counting all 16,777,216 sign patterns gives 0.0521, so they miss 0.05 in both scorings ([exact figures](https://github.com/cainstudio/cain42-project-genesis-omega/tree/0257e88f355c54a16d5207c99f41ae1fc6828e84/reviews/rescore/final/EXACT.txt), worked out after the scores were opened). No verdict changes.
 
 ## Comparisons without a verdict
 | | Our scoring | Independent |
@@ -40,7 +40,7 @@ S3 and S5 sit on the edge: the independent session's own program gives p = 0.052
 | Evolved v one long run by the original, at improving solvers, practised kinds | +2.41 [+0.72, +4.03] | +3.19 [+1.53, +4.85] |
 | The same, sealed kinds | +2.26 [+0.82, +3.64] | +2.17 [+0.75, +3.55] |
 
-The last two rows suggest that eight short rounds, each checked before it is kept, beat one long run. F8 had the same eight checked rounds and did as well as A8, so this points to the **checked rounds**, not to self-improvement. We had not planned a test of that explanation.
+The last two rows suggest that eight short rounds, each checked before it is kept, beat one long run. F8 had the same eight checked rounds and did as well as A8, so this points to the **checked rounds**, not to self-improvement. We had not planned a test of that explanation, and it has a rival. The original scores its starting point once, on 8 episodes. One lucky first score can block a whole long run, while eight rounds measure the start eight times. **Short rounds may only be repairing that flaw.**
 
 ## Cost
 Every single upgrade took about 13 CPU seconds; LONG took about 95. The evolved improver's upgrades were kept in 48 of 96 cases, the original's in 40, F8's in 74 and the hand-written improver's in 78. [All arms](results/COST.txt).
@@ -53,7 +53,7 @@ Every single upgrade took about 13 CPU seconds; LONG took about 95. The evolved 
 - Smaller effects than about 1.6 points can be missed with 24 repeats.
 
 ## What comes next
-A test of checked short rounds as an idea of its own, and a second study with a stronger starting improver, several luck draws per arm and a richer language for the improver.
+A test of checked short rounds against one long run, including a long run whose start is measured properly; and a second study with a stronger starting improver, several luck draws per arm and a richer language for the improver.
 
 ## Check it
 `./verify.sh` checks the hashes, reruns the tests and rescores one lineage (about 5 minutes; needs g++ and python3). `./verify.sh all` rescores all 24. `./tamper_test.sh` shows that changes are caught.
@@ -64,5 +64,5 @@ A test of checked short rounds as an idea of its own, and a second study with a 
 | [LOCK.md](LOCK.md) | Hash of our scores, public before anyone opened them |
 | `results/raw`, `results/scores`, [TESTS.txt](results/TESTS.txt) | Every improver, every score, our test output |
 | `results/independent`, [TESTS_INDEPENDENT.txt](results/TESTS_INDEPENDENT.txt) | Independent scores, averaged per improver and kind by `join_independent.py` |
-| [Independent scorer, its lock and raw rows](https://github.com/cainstudio/cain42-project-genesis-omega/tree/main/reviews/rescore) | Written by a second Claude session |
+| [Independent scorer, its lock and raw rows](https://github.com/cainstudio/cain42-project-genesis-omega/tree/0257e88f355c54a16d5207c99f41ae1fc6828e84/reviews/rescore) | Written by a second Claude session |
 | `dev/` | Development rounds, including the ones that failed |
